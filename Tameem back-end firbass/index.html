@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>مطعم تميم - كريبات وسندوتشات</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Loading Screen -->
+    <div class="splash-screen" id="splashScreen">
+      <div class="splash-card">
+        <img src="logo.svg" alt="تميم" class="splash-logo" />
+        <div class="loader"></div>
+        <h1>مطعم تميم</h1>
+        <p>أهلاً بكم</p>
+      </div>
+    </div>
+
+    <!-- Maintenance Screen (Full Site Lock) -->
+    <div class="maintenance-screen hidden" id="maintenanceScreen">
+      <div class="maintenance-card">
+        <img src="logo.svg" alt="تميم" class="maintenance-logo" />
+        <h1>المطعم مغلق حالياً</h1>
+        <p id="maintenanceMessage">المطعم غير متاح الآن</p>
+      </div>
+    </div>
+
+    <!-- Video Background -->
+    <div class="video-bg">
+      <video autoplay muted loop playsinline id="bgVideo">
+        <source
+          src="https://videos.pexels.com/video-files/3298572/3298572-sd_640_360_30fps.mp4"
+          type="video/mp4"
+        />
+      </video>
+      <div class="video-overlay"></div>
+      <div class="animated-bg">
+        <div class="bg-glow bg-glow-1"></div>
+        <div class="bg-glow bg-glow-2"></div>
+        <div class="bg-glow bg-glow-3"></div>
+      </div>
+    </div>
+
+    <!-- Navbar -->
+    <header class="navbar" id="mainNavbar">
+      <div class="container nav-container">
+        <a class="brand" href="#/">
+          <img src="logo.svg" alt="تميم" class="site-logo" />
+        </a>
+        <nav class="nav-links" id="categoryNavLinks">
+          <a href="#/products">المنتجات</a>
+          <a href="#/offers">العروض</a>
+          <a href="#/reviews">آراء العملاء</a>
+        </nav>
+        <div class="nav-actions">
+          <button
+            id="cartToggleButton"
+            class="nav-icon-button"
+            aria-label="عرض السلة"
+          >
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="9" cy="21" r="1" />
+              <circle cx="20" cy="21" r="1" />
+              <path
+                d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"
+              />
+            </svg>
+            <span class="cart-badge hidden" id="cartBadge">0</span>
+          </button>
+          <a
+            id="adminRevealButton"
+            class="nav-icon-button hidden"
+            href="admin.html"
+            aria-label="لوحة الأدمن"
+          >
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" />
+              <path
+                d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"
+              />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Cart Drawer -->
+    <aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
+      <div class="drawer-header">
+        <h2>سلة التسوق</h2>
+        <button class="drawer-close" id="cartClose" aria-label="إغلاق السلة">
+          ×
+        </button>
+      </div>
+      <div class="drawer-body" id="cartBody">
+        <p class="cart-empty-text">لا يوجد عناصر في السلة بعد.</p>
+      </div>
+      <div class="drawer-footer hidden" id="cartFooter">
+        <div class="cart-summary">
+          <div class="summary-row">
+            <span>المجموع الفرعي</span><span id="cartSubtotal">0</span> جنيه
+          </div>
+          <div class="summary-row" id="cartDeliveryRow">
+            <span>التوصيل</span><span id="cartDelivery">0</span> جنيه
+          </div>
+          <div class="summary-row total-row">
+            <span>الإجمالي</span><span id="cartTotal">0</span> جنيه
+          </div>
+        </div>
+        <a
+          href="#/order"
+          class="button primary"
+          id="checkoutBtn"
+          onclick="closeCartDrawer()"
+          >إتمام الطلب</a
+        >
+      </div>
+    </aside>
+
+    <main>
+      <!-- Products Section -->
+      <section class="section products-section active" data-route="/products">
+        <div class="container">
+          <div class="section-header center-header">
+            <span class="eyebrow">أصناف الأكل</span>
+            <h2>اختار من أصنافنا</h2>
+            <p>اختر ما يناسبك من القائمة.</p>
+          </div>
+          <div class="category-nav-small" id="productFilters"></div>
+          <div class="products-grid" id="productsGrid"></div>
+        </div>
+      </section>
+
+      <!-- Offers Section -->
+      <section class="section offers-section" data-route="/offers">
+        <div class="container">
+          <div class="section-header center-header">
+            <span class="eyebrow">عروض خاصة</span>
+            <h2>العروض الحصرية</h2>
+            <p>عروض محدودة الآن.</p>
+          </div>
+          <div class="offers-grid" id="offersGrid">
+            <div class="loading">جاري تحميل العروض...</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Reviews Section -->
+      <section class="section reviews-section" data-route="/reviews">
+        <div class="container">
+          <div class="section-header center-header">
+            <span class="eyebrow">آراء العملاء</span>
+            <h2>ماذا يقول عملاؤنا</h2>
+            <p>شارك رأيك مع الآخرين.</p>
+          </div>
+          <div class="reviews-grid" id="reviewsGrid">
+            <div class="loading">جاري تحميل الآراء...</div>
+          </div>
+          <div class="review-form-container">
+            <h3>شارك رأيك</h3>
+            <form id="reviewForm" class="review-form">
+              <label
+                >اسمك
+                <input
+                  type="text"
+                  id="reviewName"
+                  required
+                  placeholder="أدخل اسمك"
+                />
+              </label>
+              <label
+                >تقييمك
+                <div class="star-rating" id="starRating">
+                  <span class="star" data-value="1">★</span>
+                  <span class="star" data-value="2">★</span>
+                  <span class="star" data-value="3">★</span>
+                  <span class="star" data-value="4">★</span>
+                  <span class="star" data-value="5">★</span>
+                </div>
+                <input type="hidden" id="reviewRating" value="0" />
+              </label>
+              <label
+                >رأيك (حد أقصى 150 كلمة)
+                <textarea
+                  id="reviewText"
+                  rows="4"
+                  required
+                  maxlength="1000"
+                  placeholder="اكتب رأيك هنا..."
+                ></textarea>
+              </label>
+              <button type="submit" class="button primary">
+                إرسال التقييم
+              </button>
+              <p class="form-message" id="reviewMessage"></p>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- Order Section -->
+      <section class="section order-section" data-route="/order">
+        <div class="container">
+          <div class="section-header center-header">
+            <h2>طلبك جاهز</h2>
+            <p>اكتب بياناتك لإتمام الطلب.</p>
+          </div>
+          <form id="orderForm" class="order-form">
+            <label
+              >الاسم الكامل
+              <input
+                type="text"
+                id="orderName"
+                required
+                placeholder="أدخل الاسم"
+              />
+            </label>
+            <label
+              >رقم التليفون
+              <input
+                type="tel"
+                id="orderPhone"
+                required
+                placeholder="01XXXXXXXXX"
+                pattern="[0-9]{10,11}"
+              />
+            </label>
+
+            <div class="delivery-toggle">
+              <label class="delivery-option">
+                <input
+                  type="radio"
+                  name="deliveryType"
+                  value="delivery"
+                  checked
+                  id="deliveryRadio"
+                />
+                <span class="delivery-label">توصيل للمنزل</span>
+              </label>
+              <label class="delivery-option">
+                <input
+                  type="radio"
+                  name="deliveryType"
+                  value="pickup"
+                  id="pickupRadio"
+                />
+                <span class="delivery-label">استلام من المطعم</span>
+              </label>
+              <p class="delivery-disabled-msg hidden" id="deliveryDisabledMsg">
+                خدمة التوصيل متوقفة حالياً
+              </p>
+            </div>
+
+            <div class="location-fields" id="locationFields">
+              <label id="cityLabel"
+                >المنطقة / المركز
+                <select id="orderCity" required>
+                  <option value="أبشواي" selected>أبشواي</option>
+                  <option value="الفيوم">الفيوم</option>
+                  <option value="سنورس">سنورس</option>
+                  <option value="طامية">طامية</option>
+                  <option value="إطسا">إطسا</option>
+                  <option value="يوسف الصديق">يوسف الصديق</option>
+                  <option value="منطقة أخرى">منطقة أخرى</option>
+                </select>
+              </label>
+
+              <label id="addressLabel"
+                >عنوان التوصيل بالتفصيل
+                <textarea
+                  id="orderAddress"
+                  rows="3"
+                  required
+                  placeholder="الشارع، رقم المنزل، علامة مميزة"
+                ></textarea>
+              </label>
+            </div>
+
+            <label
+              >ملاحظات إضافية (اختياري)
+              <textarea
+                id="orderNotes"
+                rows="2"
+                placeholder="مثال: بدون بصل، أو أي طلب خاص..."
+              ></textarea>
+            </label>
+
+            <div class="order-summary-box" id="orderSummaryBox">
+              <h4>ملخص الطلب</h4>
+              <div id="orderItemsSummary"></div>
+              <div class="summary-row">
+                <span>المجموع الفرعي</span
+                ><span id="orderSubtotal">0</span> جنيه
+              </div>
+              <div class="summary-row" id="orderDeliveryRow">
+                <span>التوصيل</span><span id="orderDeliveryFee">0</span> جنيه
+              </div>
+              <div class="summary-row total-row">
+                <span>الإجمالي</span><span id="orderTotal">0</span> جنيه
+              </div>
+            </div>
+
+            <button type="submit" class="button primary">أرسل الطلب</button>
+            <p class="form-message" id="orderMessage"></p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-container">
+        <p>© 2026 مطعم تميم</p>
+      </div>
+    </footer>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

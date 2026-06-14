@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>لوحة تحكم الأدمن - مطعم تميم</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="admin-style.css" />
+  </head>
+
+  <body>
+    <header class="admin-navbar">
+      <div class="container admin-nav">
+        <a class="brand" href="index.html">مطعم تميم</a>
+        <span class="admin-title">لوحة تحكم الأدمن</span>
+      </div>
+    </header>
+
+    <main class="admin-main">
+      <!-- Login Section -->
+      <section class="panel login-panel hidden" id="loginSection">
+        <div class="panel-card">
+          <h2>تسجيل دخول الأدمن</h2>
+          <form id="adminLoginForm" class="admin-form">
+            <label
+              >كلمة المرور
+              <input
+                type="password"
+                id="adminPassword"
+                required
+                placeholder="أدخل كلمة مرور المسؤول"
+              />
+            </label>
+            <div class="form-actions">
+              <button type="submit" class="button primary">تسجيل الدخول</button>
+            </div>
+            <p
+              class="form-message"
+              id="adminLoginMessage"
+              style="color: red; margin-top: 10px"
+            ></p>
+          </form>
+        </div>
+      </section>
+
+      <!-- Dashboard Section -->
+      <section class="panel dashboard-panel hidden" id="dashboardSection">
+        <div class="panel-card admin-dashboard">
+          <div class="dashboard-header">
+            <div>
+              <h2>مرحباً يا أدمن</h2>
+              <p>إليك لوحة التحكم الخاصة بمطعم تميم.</p>
+            </div>
+            <button id="adminLogout" class="button secondary">
+              <a href="index.html">تسجيل خروج</a>
+            </button>
+          </div>
+
+          <!-- Tab Buttons -->
+          <div class="admin-tabs">
+            <button class="admin-tab-button active" data-tab="orders">
+              الطلبات
+            </button>
+            <button class="admin-tab-button" data-tab="products">
+              المنتجات
+            </button>
+            <button class="admin-tab-button" data-tab="offers">العروض</button>
+            <button class="admin-tab-button" data-tab="categories">
+              الأصناف
+            </button>
+            <button class="admin-tab-button" data-tab="reviews">
+              آراء العملاء
+            </button>
+            <button class="admin-tab-button" data-tab="settings">
+              الإعدادات
+            </button>
+            <button class="admin-tab-button" data-tab="availability">
+              الغير متوفر
+            </button>
+          </div>
+
+          <!-- ==================== TAB: ORDERS ==================== -->
+          <div class="admin-section active" id="tab-orders">
+            <div class="section-header center-header">
+              <h2>الطلبات الجديدة</h2>
+              <p>تابع الطلبات الجديدة والأرشيف.</p>
+            </div>
+            <div class="dashboard-grid orders-grid">
+              <div class="card admin-card">
+                <h3>الطلبات الجديدة 🔔</h3>
+                <div id="ordersList" class="list-box">
+                  <div class="loading">جاري تحميل الطلبات...</div>
+                </div>
+              </div>
+              <div class="card admin-card">
+                <h3>أرشيف الطلبات</h3>
+                <div id="archiveList" class="list-box">
+                  <div class="loading">جاري تحميل الأرشيف...</div>
+                </div>
+                <div
+                  id="archivePagination"
+                  style="
+                    margin-top: 12px;
+                    display: flex;
+                    justify-content: center;
+                    gap: 8px;
+                    align-items: center;
+                  "
+                >
+                  <button
+                    id="archivePrevBtn"
+                    class="button secondary"
+                    style="padding: 6px 14px; width: auto"
+                    disabled
+                  >
+                    السابق
+                  </button>
+                  <span
+                    id="archivePageNum"
+                    style="font-weight: bold; font-size: 0.9rem"
+                    >صفحة 1</span
+                  >
+                  <button
+                    id="archiveNextBtn"
+                    class="button secondary"
+                    style="padding: 6px 14px; width: auto"
+                  >
+                    التالي
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ==================== TAB: PRODUCTS ==================== -->
+          <div class="admin-section hidden-section" id="tab-products">
+            <div class="section-header center-header">
+              <h2>إدارة المنتجات</h2>
+              <p>إضافة وتعديل الأكلات في القائمة الخاصة بك.</p>
+            </div>
+            <div class="dashboard-grid">
+              <div class="card admin-card">
+                <h3>إضافة / تعديل منتج</h3>
+                <form id="productForm" class="admin-form">
+                  <input type="hidden" id="productId" />
+                  <label
+                    >اسم المنتج
+                    <input
+                      type="text"
+                      id="productName"
+                      required
+                      placeholder="كريب مشروم"
+                    />
+                  </label>
+                  <label
+                    >صورة المنتج (اختياري)
+                    <input type="file" id="productImageFile" accept="image/*" />
+                    <input type="hidden" id="productCurrentImage" />
+                    <img
+                      id="productImagePreview"
+                      src=""
+                      alt="معاينة الصورة"
+                      style="
+                        display: block;
+                        max-width: 120px;
+                        max-height: 80px;
+                        border-radius: 8px;
+                        margin-top: 8px;
+                        object-fit: cover;
+                      "
+                      onerror="this.style.display = 'none'"
+                      onload="this.style.display = 'block'"
+                    />
+                  </label>
+                  <label
+                    >السعر (جنيه)
+                    <input
+                      type="number"
+                      id="productPrice"
+                      required
+                      min="1"
+                      placeholder="45"
+                    />
+                  </label>
+                  <label
+                    >القسم
+                    <select id="productCategory" required>
+                      <option value="crepes">كريبات</option>
+                      <option value="sandwiches">سندوتشات</option>
+                    </select>
+                  </label>
+
+                  <label style="display: flex; gap: 12px; flex-wrap: wrap">
+                    <span
+                      style="width: 100%; font-weight: 500; margin-bottom: -8px"
+                      >الأحجام (اختياري - حد أدنى 2)</span
+                    >
+                    <label
+                      style="
+                        display: flex;
+                        align-items: center;
+                        gap: 6px;
+                        width: auto;
+                      "
+                    >
+                      <input type="checkbox" id="sizeS" value="S" /> صغير (S)
+                    </label>
+                    <label
+                      style="
+                        display: flex;
+                        align-items: center;
+                        gap: 6px;
+                        width: auto;
+                      "
+                    >
+                      <input type="checkbox" id="sizeM" value="M" /> متوسط (M)
+                    </label>
+                    <label
+                      style="
+                        display: flex;
+                        align-items: center;
+                        gap: 6px;
+                        width: auto;
+                      "
+                    >
+                      <input type="checkbox" id="sizeL" value="L" /> كبير (L)
+                    </label>
+                  </label>
+
+                  <div
+                    style="
+                      display: grid;
+                      grid-template-columns: repeat(
+                        auto-fit,
+                        minmax(140px, 1fr)
+                      );
+                      gap: 10px;
+                    "
+                  >
+                    <label
+                      >سعر صغير (S)
+                      <input
+                        type="number"
+                        id="sizePriceS"
+                        min="1"
+                        placeholder="45"
+                      />
+                    </label>
+                    <label
+                      >سعر متوسط (M)
+                      <input
+                        type="number"
+                        id="sizePriceM"
+                        min="1"
+                        placeholder="55"
+                      />
+                    </label>
+                    <label
+                      >سعر كبير (L)
+                      <input
+                        type="number"
+                        id="sizePriceL"
+                        min="1"
+                        placeholder="65"
+                      />
+                    </label>
+                  </div>
+
+                  <div class="form-actions">
+                    <button type="submit" class="button primary">
+                      حفظ المنتج
+                    </button>
+                    <button
+                      type="button"
+                      id="clearProduct"
+                      class="button secondary"
+                    >
+                      مسح الحقول
+                    </button>
+                  </div>
+                  <p class="form-message" id="productFormMessage"></p>
+                </form>
+              </div>
+
+              <div class="card admin-card">
+                <h3>قائمة المنتجات</h3>
+                <div id="productList" class="list-box">
+                  <div class="loading">جاري تحميل المنتجات...</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ==================== TAB: OFFERS ==================== -->
+          <div class="admin-section hidden-section" id="tab-offers">
+            <div class="section-header center-header">
+              <h2>إدارة العروض</h2>
+              <p>أضف عروض وخصومات مميزة للعملاء.</p>
+            </div>
+            <div class="dashboard-grid">
+              <div class="card admin-card">
+                <h3>إضافة / تعديل عرض</h3>
+                <form id="offerForm" class="admin-form">
+                  <input type="hidden" id="offerId" />
+                  <label
+                    >عنوان العرض
+                    <input
+                      type="text"
+                      id="offerTitle"
+                      required
+                      placeholder="عرض نهاية الأسبوع"
+                    />
+                  </label>
+                  <label
+                    >وصف العرض
+                    <input
+                      type="text"
+                      id="offerDescription"
+                      placeholder="وصف مختصر للعرض"
+                    />
+                  </label>
+                  <label
+                    >صورة العرض (اختياري — إذا لم تختر صورة سيظهر اللوجو)
+                    <input type="file" id="offerImageFile" accept="image/*" />
+                    <input type="hidden" id="offerCurrentImage" />
+                    <img
+                      id="offerImagePreview"
+                      src=""
+                      alt="معاينة الصورة"
+                      style="
+                        display: block;
+                        max-width: 120px;
+                        max-height: 80px;
+                        border-radius: 8px;
+                        margin-top: 8px;
+                        object-fit: cover;
+                      "
+                      onerror="this.style.display = 'none'"
+                      onload="this.style.display = 'block'"
+                    />
+                  </label>
+                  <label
+                    >السعر الأصلي (جنيه)
+                    <input
+                      type="number"
+                      id="offerOriginalPrice"
+                      required
+                      min="1"
+                      placeholder="100"
+                    />
+                  </label>
+                  <label
+                    >سعر العرض (جنيه)
+                    <input
+                      type="number"
+                      id="offerPrice"
+                      required
+                      min="1"
+                      placeholder="70"
+                    />
+                  </label>
+                  <div class="form-actions">
+                    <button type="submit" class="button primary">
+                      حفظ العرض
+                    </button>
+                    <button
+                      type="button"
+                      id="clearOffer"
+                      class="button secondary"
+                    >
+                      مسح الحقول
+                    </button>
+                  </div>
+                  <p class="form-message" id="offerFormMessage"></p>
+                </form>
+              </div>
+
+              <div class="card admin-card">
+                <h3>قائمة العروض</h3>
+                <div id="offerList" class="list-box">
+                  <div class="loading">جاري تحميل العروض...</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ==================== TAB: CATEGORIES ==================== -->
+          <div class="admin-section hidden-section" id="tab-categories">
+            <div class="section-header center-header">
+              <h2>إدارة أصناف الأكل</h2>
+              <p>تخصيص الأقسام في الموقع.</p>
+            </div>
+            <div class="dashboard-grid single-column">
+              <div class="card admin-card">
+                <h3>إضافة صنف</h3>
+                <form id="categoryForm" class="admin-form">
+                  <label
+                    >اسم الصنف
+                    <input
+                      type="text"
+                      id="categoryName"
+                      required
+                      placeholder="مثلاً حلويات"
+                    />
+                  </label>
+                  <div class="form-actions">
+                    <button type="submit" class="button primary">
+                      حفظ الصنف
+                    </button>
+                  </div>
+                  <p class="form-message" id="categoryFormMessage"></p>
+                </form>
+                <div class="category-list" id="categoryList"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ==================== TAB: REVIEWS ==================== -->
+          <div class="admin-section hidden-section" id="tab-reviews">
+            <div class="section-header center-header">
+              <h2>آراء العملاء</h2>
+              <p>عرض وإدارة تقييمات العملاء.</p>
+            </div>
+            <div class="dashboard-grid single-column" style="max-width: 800px">
+              <div class="card admin-card">
+                <h3>التقييمات</h3>
+                <div id="reviewList" class="list-box">
+                  <div class="loading">جاري تحميل التقييمات...</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ==================== TAB: SETTINGS ==================== -->
+          <div class="admin-section hidden-section" id="tab-settings">
+            <div class="section-header center-header">
+              <h2>إعدادات النظام</h2>
+              <p>التحكم في رسوم التوصيل وقفل/فتح الموقع.</p>
+            </div>
+            <div class="dashboard-grid single-column" style="max-width: 700px">
+              <div class="card admin-card">
+                <h3>الإعدادات العامة</h3>
+                <form id="settingsForm" class="admin-form">
+                  <!-- Delivery Fee -->
+                  <label
+                    >سعر التوصيل (جنيه)
+                    <input
+                      type="number"
+                      id="deliveryFee"
+                      min="0"
+                      placeholder="15"
+                    />
+                  </label>
+
+                  <!-- Admin Password -->
+                  <label
+                    >كلمة مرور الأدمن
+                    <input
+                      type="password"
+                      id="settingsAdminPassword"
+                      placeholder="0125"
+                    />
+                  </label>
+
+                  <!-- Lock Type -->
+                  <label
+                    >حالة الموقع
+                    <select id="siteLockType">
+                      <option value="none">الموقع مفتوح</option>
+                      <option value="full">إغلاق الموقع بالكامل</option>
+                      <option value="delivery">إغلاق الدليفري فقط</option>
+                    </select>
+                  </label>
+
+                  <!-- Lock Duration -->
+                  <label
+                    >مدة الإغلاق (اختياري عند الإغلاق)
+                    <div class="lock-duration">
+                      <input
+                        type="number"
+                        id="lockValue"
+                        min="1"
+                        placeholder="العدد"
+                      />
+                      <select id="lockUnit">
+                        <option value="hours">ساعات</option>
+                        <option value="days">أيام</option>
+                      </select>
+                    </div>
+                  </label>
+
+                  <div class="form-actions">
+                    <button type="submit" class="button primary">
+                      تأكيد الإعدادات
+                    </button>
+                    <button
+                      type="button"
+                      id="unlockSite"
+                      class="button secondary"
+                    >
+                      فتح الموقع / الدليفري
+                    </button>
+                  </div>
+                  <p class="form-message" id="settingsMessage"></p>
+                </form>
+
+                <!-- Current Status Display -->
+                <div class="settings-status" id="settingsStatus">
+                  <p id="currentStatusText" class="status-text">
+                    جاري تحميل الحالة...
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ==================== TAB: AVAILABILITY ==================== -->
+          <div class="admin-section hidden-section" id="tab-availability">
+            <div class="section-header center-header">
+              <h2>إدارة توفر المنتجات</h2>
+              <p>حدد المنتجات غير المتوفرة حالياً ليتم تعطيل طلبها في الموقع.</p>
+            </div>
+            <div class="dashboard-grid single-column" style="max-width: 800px; margin: 0 auto;">
+              <div class="card admin-card">
+                <h3>حالة توفر المنتجات</h3>
+                <div id="availabilityList" class="list-box">
+                  <div class="loading">جاري تحميل المنتجات...</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="admin-footer">
+      <div class="container footer-container">
+        <p>© 2026 مطعم تميم. لوحة الأدمن.</p>
+      </div>
+    </footer>
+
+    <script type="module" src="admin.js"></script>
+  </body>
+</html>

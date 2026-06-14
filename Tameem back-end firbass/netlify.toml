@@ -1,0 +1,8 @@
+# مطعم تميم — Netlify static (بدون build)
+
+[build]
+  publish = "."
+  command = ""
+
+[build.processing]
+  skip_processing = true
